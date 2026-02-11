@@ -67,5 +67,36 @@ def aStarSearch(problem, heuristic=nullHeuristic):
     Returns:
         A list of actions (e.g., ['North', 'South', 'East']) that leads to the goal.
     """
-    "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    # Generated with Antigravity Gemini 3 Pro
+    
+    frontier = util.PriorityQueue()
+    start_state = problem.getStartState()
+    
+    # Push start state: (state, actions_to_here, cost_so_far)
+    # Priority is f(n) = g(n) + h(n)
+    initial_priority = 0 + heuristic(start_state, problem)
+    frontier.push((start_state, [], 0), initial_priority)
+    
+    visited = set()
+    
+    while not frontier.isEmpty():
+        state, actions, current_cost = frontier.pop()
+        
+        # Check if we have already visited this state
+        if state in visited:
+            continue
+            
+        visited.add(state)
+        
+        # Check if we have reached the goal
+        if problem.isGoalState(state):
+            return actions
+            
+        # Expand successors
+        for successor, action, step_cost in problem.getSuccessors(state):
+            if successor not in visited:
+                new_cost = current_cost + step_cost
+                priority = new_cost + heuristic(successor, problem)
+                frontier.push((successor, actions + [action], new_cost), priority)
+                
+    return []

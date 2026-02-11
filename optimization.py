@@ -56,8 +56,30 @@ def randomRestartHillClimbing(n):
        - If conflicts == 0, return the board (Solution Found!).
        - Else, RESTART with a new random board.
     """
-    "*** YOUR CODE HERE ***"
-    return []
+    ## Initialize random board
+    board = random_board(n)
+    conflicts = count_conflicts(board)
+    
+    ## Loop until solution is found
+    while True:
+        ## Get all neighbors
+        neighbors = get_all_neighbors(board)
+        if not neighbors:
+            break
+
+        ## Find best neighbor
+        best_neighbor = min(neighbors, key=lambda x: x[1])
+        if best_neighbor[1] < conflicts:
+            board = best_neighbor[0]
+            conflicts = best_neighbor[1]
+        else:
+            ## If no conflicts, return board
+            if conflicts == 0:
+                return board
+            ## Restart with new random board
+            else:
+                board = random_board(n)
+                conflicts = count_conflicts(board)
 
 if __name__ == '__main__':
     # Test Script

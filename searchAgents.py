@@ -27,6 +27,7 @@ class PositionSearchProblem(SearchProblem):
         return isGoal
 
     def getSuccessors(self, state):
+        self._expanded += 1
         successors = []
         for action in [(-1, 0), (1, 0), (0, 1), (0, -1)]: # West, East, North, South
             x, y = state
@@ -42,5 +43,7 @@ def manhattanHeuristic(position, problem, info={}):
     """
     The Manhattan distance heuristic for a PositionSearchProblem
     """
-    "*** YOUR CODE HERE ***"
-    return 0
+    # Generated with Antigravity Gemini 3 Pro
+    xy1 = position
+    xy2 = problem.goal
+    return abs(xy1[0] - xy2[0]) + abs(xy1[1] - xy2[1])
